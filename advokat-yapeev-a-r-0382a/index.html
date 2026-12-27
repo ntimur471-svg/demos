@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адвокат Япеев А. Р. — Адвокат в г. Казань</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#120d0a; --card:#1b1410; --sand:#f2d6b3; --text:#f8f3ec; --muted:#c4b6a6; --line:rgba(248,243,236,.14); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Manrope',sans-serif; background:var(--bg); color:var(--text); line-height:1.55; overflow-x:hidden; }
+
+    .hero-wrap { position:relative; min-height:92vh; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
+    .hero-bg { position:absolute; inset:0; z-index:0; }
+    .hero-bg img { width:100%; height:100%; object-fit:cover; object-position:center; opacity:.55; }
+    .hero-bg::after { content:""; position:absolute; inset:0; background:linear-gradient(95deg, #120d0a 24%, rgba(18,13,10,.78) 58%, rgba(18,13,10,.35) 100%), linear-gradient(180deg, rgba(18,13,10,.55) 0%, rgba(18,13,10,0) 35%, #120d0a 100%); }
+
+    header { position:relative; z-index:2; max-width:1200px; width:100%; margin:0 auto; padding:24px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .logo { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:600; color:var(--text); text-decoration:none; letter-spacing:.01em; }
+    .logo span { color:var(--sand); }
+    nav { display:none; gap:30px; font-size:13.5px; color:var(--muted); }
+    nav a { color:var(--muted); text-decoration:none; transition:.2s; }
+    nav a:hover { color:var(--text); }
+    @media (min-width:760px) { nav { display:flex; } }
+    .pill-ghost { border:1px solid var(--line); color:var(--text); text-decoration:none; padding:10px 18px; border-radius:999px; font-size:13px; backdrop-filter:blur(6px); white-space:nowrap; background:transparent; cursor:pointer; }
+
+    .hero-content { position:relative; z-index:2; max-width:1200px; width:100%; margin:0 auto; padding:48px 20px; }
+    .kicker { display:inline-flex; align-items:center; gap:12px; font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; }
+    .kicker::before { content:""; width:30px; height:1px; background:var(--sand); }
+    h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(48px,8vw,86px); font-weight:500; line-height:.95; max-width:680px; margin-bottom:22px; }
+    h1 em { font-style:italic; color:var(--sand); display:block; font-weight:500; }
+    .sub { font-size:16px; color:var(--muted); max-width:460px; margin-bottom:30px; }
+    .btns { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 24px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none; transition:.2s; cursor:pointer; border:none; }
+    .btn-sand { background:var(--sand); color:#1a120d; }
+    .btn-sand:hover { opacity:.92; }
+    .btn-glass { background:rgba(255,255,255,.07); color:var(--text); border:1px solid var(--line); backdrop-filter:blur(6px); }
+
+    .hero-footer { position:relative; z-index:2; max-width:1200px; width:100%; margin:0 auto; padding:18px 20px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 28px; font-size:13px; color:var(--muted); }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:14px 28px; }
+
+    .section { max-width:1200px; margin:0 auto; padding:56px 20px; }
+    .sec-title { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,5vw,48px); font-weight:500; margin-bottom:26px; }
+    .sec-title em { font-style:italic; color:var(--sand); }
+
+    /* Прайс */
+    .price-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
+    .price-card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .price-card h3 { font-family:'Cormorant Garamond',serif; font-size:27px; color:var(--sand); font-weight:500; margin-bottom:6px; line-height:1.1; }
+    .price-card p { font-size:13.5px; color:var(--muted); }
+    .price-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:16px; border-top:1px solid var(--line); flex-wrap:wrap; }
+    .price-val { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:28px; color:var(--text); line-height:1; }
+    .price-val small { font-family:'Manrope',sans-serif; font-style:normal; font-size:11.5px; color:var(--muted); margin-left:4px; }
+    .btn-sm { padding:9px 18px; font-size:12.5px; }
+
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; }
+    .card h3 { font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--sand); font-weight:500; margin-bottom:8px; }
+    .card p { font-size:14px; color:var(--muted); }
+    footer { text-align:center; padding:20px 20px 36px; font-size:12px; color:#776a5f; }
+
+    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.78); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; padding:16px; z-index:100; }
+    .modal-bg.open { display:flex; }
+    .modal { background:var(--card); border:1px solid var(--line); border-radius:22px; max-width:410px; width:100%; padding:28px; position:relative; }
+    .modal-close { position:absolute; top:16px; right:18px; background:none; border:none; color:var(--muted); font-size:22px; cursor:pointer; }
+    .modal h3 { font-family:'Cormorant Garamond',serif; font-size:30px; color:var(--sand); font-weight:500; margin-bottom:4px; }
+    .modal-sub { font-size:13px; color:var(--muted); margin-bottom:18px; }
+    .field { margin-bottom:12px; }
+    .field label { display:block; font-size:12px; color:var(--muted); margin-bottom:5px; }
+    .field input { width:100%; background:#120d0a; border:1px solid var(--line); color:var(--text); padding:11px 14px; border-radius:10px; font-family:inherit; font-size:14px; outline:none; }
+    .field input:focus { border-color:var(--sand); }
+    .modal-msg { display:none; margin-top:12px; font-size:13px; color:var(--sand); text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="hero-wrap">
+    <div class="hero-bg">
+      
+        <img src="https://avatars.mds.yandex.net/get-altay/6203703/2a0000018ab05a131d64cb721c0e328d109b/L_height" alt="Адвокат Япеев А. Р." onerror="this.remove();">
+      
+    </div>
+
+    <header>
+      <a class="logo" href="#">Адвокат Япеев А. Р.<span>*</span></a>
+      <nav>
+        <a href="#prices">Цены</a>
+        <a href="#about">О нас</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="pill-ghost" onclick="openBooking('Быстрая заявка')">Связаться</button>
+    </header>
+
+    <div class="hero-content">
+      <div class="kicker">Адвокат в г. Казань</div>
+      <h1>Адвокат Япеев А. Р.<em>всё на уровне</em></h1>
+      <p class="sub">Внимательный сервис, проверенное качество и быстрая связь без ожидания. Ждём вас каждый день в г. Казань.</p>
+      <div class="btns">
+        <a class="btn btn-sand" href="#prices">Смотреть цены</a>
+        <a class="btn btn-glass" href="https://wa.me/79872229033" target="_blank">WhatsApp</a>
+        <a class="btn btn-glass" href="https://t.me/adelyapeev" target="_blank">Telegram</a>
+      </div>
+    </div>
+
+    <div class="hero-footer" id="contacts">
+      <div class="hero-meta">
+        <span>📍 Казань</span>
+        <span>★ 4,7 (39 отзывов)</span>
+        <span>📞 +79872229033</span>
+      </div>
+      <a href="#prices" style="color:var(--sand); text-decoration:none;">К ценам ↓</a>
+    </div>
+  </div>
+
+  <section class="section" id="prices">
+    <h2 class="sec-title">Основные <em>позиции и цены</em></h2>
+    <div class="price-grid">
+      <div class="price-card">
+        <div>
+          <h3>Базовое предложение</h3>
+          <p>Популярный стартовый вариант для первого знакомства с нашим сервисом.</p>
+        </div>
+        <div class="price-row">
+          <div class="price-val">от 450 ₽ <small>(демо)</small></div>
+          <button class="btn btn-sand btn-sm" onclick="openBooking('Базовое предложение')">Выбрать</button>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <h3>Хит среди клиентов</h3>
+          <p>Оптимальное сочетание цены, качества и внимания к деталям — выбирают чаще всего.</p>
+        </div>
+        <div class="price-row">
+          <div class="price-val">от 1 200 ₽ <small>(демо)</small></div>
+          <button class="btn btn-sand btn-sm" onclick="openBooking('Хит среди клиентов')">Выбрать</button>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <h3>Расширенный формат</h3>
+          <p>Полный комплекс под индивидуальный запрос с приоритетным обслуживанием.</p>
+        </div>
+        <div class="price-row">
+          <div class="price-val">от 2 900 ₽ <small>(демо)</small></div>
+          <button class="btn btn-sand btn-sm" onclick="openBooking('Расширенный формат')">Выбрать</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" style="padding-top:0;">
+    <div class="cards">
+      <div class="card"><h3>Быстрая связь</h3><p>Отвечаем в WhatsApp, Telegram и по телефону без долгого ожидания.</p></div>
+      <div class="card"><h3>Проверенная репутация</h3><p>Живые отзывы и высокие оценки клиентов на Яндекс Картах.</p></div>
+      <div class="card"><h3>Удобное расположение</h3><p>Находимся в г. Казань — легко добраться и связаться заранее.</p></div>
+    </div>
+  </section>
+
+  <footer>Демо-концепт сайта для Адвокат Япеев А. Р.</footer>
+
+  <div class="modal-bg" id="bookingModal" onclick="if(event.target===this) closeBooking()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeBooking()">&times;</button>
+      <h3>Быстрая заявка</h3>
+      <div class="modal-sub" id="modalService">Позиция</div>
+      <div class="field">
+        <label>Ваше имя</label>
+        <input type="text" id="clientName" placeholder="Например, Мария">
+      </div>
+      <div class="field">
+        <label>Комментарий или удобное время</label>
+        <input type="text" id="clientNote" placeholder="Например, сегодня к 18:00">
+      </div>
+      <button class="btn btn-sand" style="width:100%;" onclick="submitBooking()">Отправить заявку</button>
+      <div class="modal-msg" id="modalMsg">Заявка сформирована (демо-режим)</div>
+    </div>
+  </div>
+
+  <script>
+    let currentService = '';
+    const phoneClean = '79872229033';
+    function openBooking(service) {
+      currentService = service;
+      document.getElementById('modalService').textContent = service;
+      document.getElementById('modalMsg').style.display = 'none';
+      document.getElementById('bookingModal').classList.add('open');
+    }
+    function closeBooking() {
+      document.getElementById('bookingModal').classList.remove('open');
+    }
+    function submitBooking() {
+      const name = document.getElementById('clientName').value.trim();
+      const note = document.getElementById('clientNote').value.trim();
+      if (phoneClean) {
+        const text = `Здравствуйте! Интересует «${currentService}» в «Адвокат Япеев А. Р.».` +
+          (name ? ` Имя: ${name}.` : '') + (note ? ` Комментарий: ${note}` : '');
+        window.open(`https://wa.me/${phoneClean}?text=${encodeURIComponent(text)}`, '_blank');
+      }
+      document.getElementById('modalMsg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
